@@ -129,12 +129,22 @@ function renderContato(){
  renderHeaderFooter();
  $("conteudo").innerHTML=`<main><section class="page-hero"><div class="wrap"><span class="eyebrow dark">Atendimento</span><h1>Fale com a loja.</h1><p>Os canais abaixo são exemplos visuais. Nenhuma mensagem será enviada a uma empresa real.</p></div></section><section class="section wrap contact-page"><div class="contact-grid"><a class="contact-card contact-whatsapp" href="#demo-contact"><span class="contact-icon">WA</span><div><small>Canal demonstrativo</small><h2>Converse com a loja</h2><p>Em uma implantação real, este botão pode abrir o WhatsApp oficial do estabelecimento.</p><strong>Testar interação →</strong></div></a><a class="contact-card" href="#demo-contact"><span class="contact-icon">@</span><div><small>Rede social</small><h2>Perfil demonstrativo</h2><p>O endereço das redes sociais seria configurado pelo responsável pela loja.</p><strong>Ver exemplo →</strong></div></a></div><div class="contact-info"><div><span>Identificação</span><strong>Projeto demonstrativo — marca fictícia</strong></div><div><span>Atendimento</span><strong>Não há canal comercial conectado nesta versão.</strong></div></div></section></main>`;
 }
-function enhanceHome(){
- $("cabecalho").innerHTML=header();$("rodape").innerHTML=footer();
- document.querySelectorAll('a[href="#produtos"]').forEach(a=>{a.href="catalogo.html"});
- document.querySelectorAll('a[href="#ofertas"]').forEach(a=>{a.href="ofertas.html"});
- document.querySelectorAll('a[href="#sobre"]').forEach(a=>{a.href="sobre.html"});
- document.querySelectorAll('.text-btn').forEach(a=>{a.href="contato.html";a.removeAttribute("target")});
+function renderHome(){
+ const available=products().filter(p=>p.disponivel);
+ const offers=available.filter(p=>p.destaque_bf);
+ renderHeaderFooter();
+ $("conteudo").innerHTML=`
+ <main>
+  <section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">Loja de Colchões • Demonstração</span><h1>Seu descanso merece o melhor.</h1><p>Colchões, sofás, cabeceiras e produtos para deixar sua casa mais confortável.</p><div class="hero-actions"><a class="primary-btn" href="catalogo.html">Ver produtos <span>→</span></a><a class="text-btn" href="contato.html">Conhecer atendimento</a></div></div><div class="hero-visual"><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=90" alt="Quarto aconchegante com cama e decoração contemporânea"><div class="hero-visual-caption"><span>CONFORTO PARA SUA CASA</span><strong>Escolha com calma.</strong></div></div></div></section>
+  <section class="trust-section"><div class="wrap trust-grid"><a class="trust-card" href="atendimento.html"><span class="trust-icon"><i data-lucide="messages-square"></i></span><div><strong>Atendimento demonstrativo</strong><small>Veja como os canais de contato podem ser apresentados.</small></div><span class="trust-arrow">↗</span></a><a class="trust-card" href="fabrica.html"><span class="trust-icon"><i data-lucide="layers"></i></span><div><strong>Detalhes dos produtos</strong><small>Conheça os recursos de uma vitrine digital.</small></div><span class="trust-arrow">↗</span></a><a class="trust-card" href="lojas.html"><span class="trust-icon"><i data-lucide="map-pinned"></i></span><div><strong>Informações organizadas</strong><small>Veja exemplos de páginas institucionais.</small></div><span class="trust-arrow">↗</span></a></div></section>
+  <section class="section wrap" id="produtos"><div class="section-heading"><div><span class="eyebrow dark">Conheça a coleção</span><h2>Nossos produtos</h2><p>Explore exemplos de produtos e categorias.</p></div><a href="catalogo.html" class="outline-btn">Ver catálogo</a></div>
+   <div class="filter-row">${categories().map(c=>`<a class="filter-chip" href="catalogo.html?categoria=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>
+   <div class="product-grid">${catalogMarkup(available.slice(0,4))}</div>
+  </section>
+  ${offers.length?`<section class="offer-section" id="ofertas"><div class="wrap"><div class="offer-heading"><div><span class="eyebrow dark">Seleção especial</span><h2>Ofertas em destaque</h2><p>Alguns produtos com condições especiais.</p></div><a href="ofertas.html" class="outline-btn">Ver ofertas</a></div><div class="product-grid">${catalogMarkup(offers)}</div></div></section>`:""}
+  <section class="about-section" id="sobre"><div class="wrap about-grid"><div><span class="eyebrow dark">Sobre o projeto</span><h2>Uma vitrine digital completa.</h2><p>Este projeto demonstra como uma loja pode apresentar seus produtos, organizar categorias e destacar ofertas em uma experiência simples e responsiva.</p><a class="primary-btn" href="contato.html">Conheça o atendimento <span>→</span></a></div><div class="about-card"><b>Projeto demonstrativo</b><span>Marca, produtos e informações fictícias. Estrutura adaptável para diferentes lojas e necessidades.</span></div></div></section>
+ </main>`;
+ window.lucide?.createIcons?.();
 }
 function loaderDone(){const x=$("pageLoader");if(!x)return;requestAnimationFrame(()=>setTimeout(()=>{x.classList.add("hidden");setTimeout(()=>x.remove(),260)},430));}
 document.addEventListener("keydown",e=>{
@@ -149,7 +159,7 @@ function initSite(){
  else if(SITE_PAGE==="atendimento")renderAtendimento();
  else if(SITE_PAGE==="fabrica")renderFabrica();
  else if(SITE_PAGE==="lojas")renderLojas();
- else enhanceHome();
+ else renderHome();
  loaderDone();
 }
 setTimeout(async()=>{try{await loadPageContent();initSite()}catch(error){console.error('Falha ao iniciar a navegação:',error);loaderDone()}},0);
