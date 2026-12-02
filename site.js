@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-/* Sono & Conforto — loja demonstrativa independente */
+/* Loja de Colchões — loja demonstrativa independente */
 const SITE_NAV={
  whatsapp:"",
  endereco:"Informações fictícias — nenhum endereço comercial real.",
@@ -8,7 +8,7 @@ const SITE_NAV={
  instagram:"perfil-demonstrativo"
 };
 const SITE_PAGE=document.body.dataset.page||"loja";
-const KEY="sono_conforto_demo_v1";
+const KEY="loja_colchoes_demo_v1";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -38,7 +38,7 @@ const seed={
   {id:"4",nome:"Jogo de Cama Algodão",categoria:"Cama e banho",descricao:"Kit completo para deixar o quarto mais confortável.",preco:249,preco_promo:179,foto:"",disponivel:false,destaque_bf:false},
   {id:"5",nome:"Tapete Felpudo 2x1,5m",categoria:"Tapetes",descricao:"Maciez e acabamento para a sala.",preco:159,preco_promo:null,foto:"",disponivel:true,destaque_bf:false}
  ],
- cfg:{bf:true,banner:"Ofertas especiais Sono & Conforto"}
+ cfg:{bf:true,banner:"Ofertas especiais Loja de Colchões"}
 };
 let state={...seed};
 try{state=JSON.parse(localStorage.getItem(KEY)||"null")||seed}catch(e){}
@@ -50,7 +50,7 @@ const currentCategory=()=>new URLSearchParams(location.search).get("categoria")|
 function header(){
  const active=SITE_PAGE==="loja"?"inicio":SITE_PAGE;
  return `<header class="site-header"><div class="header-main wrap">
-  <a class="brand" href="index.html" aria-label="Sono & Conforto"><b>SONO & CONFORTO</b><small>COLCHÕES</small></a>
+  <a class="brand" href="index.html" aria-label="Loja de Colchões"><b>COLCHÕES</b><small>DEMONSTRAÇÃO</small></a>
   <div class="header-search"><span>⌕</span><input id="siteSearch" type="search" placeholder="O que você está procurando?"></div>
   <a class="header-whatsapp" href="contato.html"><span>Atendimento</span><b>Fale conosco</b></a>
  </div>
@@ -58,7 +58,7 @@ function header(){
   <a href="index.html" class="${active==="inicio"?"selected":""}">Início</a>
   <a href="catalogo.html" class="${active==="catalogo"?"selected":""}">Produtos</a>
   <a href="ofertas.html" class="${active==="ofertas"?"selected":""}">Ofertas</a>
-  <a href="sobre.html" class="${active==="sobre"?"selected":""}">A Sono & Conforto</a>
+  <a href="sobre.html" class="${active==="sobre"?"selected":""}">A Loja de Colchões</a>
   <a href="atendimento.html" class="${active==="atendimento"?"selected":""}">Nossas lojas</a>
   <a href="fabrica.html" class="${active==="fabrica"?"selected":""}">Fabricação</a>
   <a href="lojas.html" class="${active==="lojas"?"selected":""}">Localização</a>
@@ -67,10 +67,10 @@ function header(){
 }
 function footer(){
  return `<footer class="footer"><div class="wrap footer-grid">
-  <div><a class="brand footer-brand" href="index.html"><b>SONO & CONFORTO</b><small>COLCHÕES</small></a><p>Conforto, qualidade e atendimento próximo para transformar sua casa.</p></div>
+  <div><a class="brand footer-brand" href="index.html"><b>COLCHÕES</b><small>DEMONSTRAÇÃO</small></a><p>Conforto, qualidade e atendimento próximo para transformar sua casa.</p></div>
   <div><h4>Atendimento</h4><p>${esc(SITE_NAV.endereco)}</p><p>${esc(SITE_NAV.horario)}</p></div>
   <div><h4>Fale conosco</h4><p><a href="contato.html">Contato</a></p><p><a href="#demo-contact" target="_blank" rel="noopener">@${esc(SITE_NAV.instagram)}</a></p></div>
- </div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Sono & Conforto</span></div></footer>`;
+ </div><div class="wrap footer-bottom"><span>© ${new Date().getFullYear()} Loja de Colchões</span></div></footer>`;
 }
 function showProductDetails(p){
  const promo=p.preco_promo&&p.preco_promo<p.preco,value=promo?p.preco_promo:p.preco;
@@ -112,14 +112,14 @@ function renderHeaderFooter(){ $("cabecalho").innerHTML=header(); $("rodape").in
 function renderCatalogo(){
  renderHeaderFooter();
  const cat=currentCategory();
- $("conteudo").innerHTML=`<main><section class="page-hero"><div class="wrap"><span class="eyebrow dark">Catálogo</span><h1>Produtos para sua casa</h1><p>Explore a coleção da Sono & Conforto e encontre a opção certa para cada ambiente.</p></div></section><section class="section wrap"><div class="catalog-toolbar"><div><span class="eyebrow dark">Encontre o que procura</span><h2>Nosso catálogo</h2></div><div class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Buscar produto..."></div></div><div class="mobile-filter"><button class="mobile-filter-toggle" id="mobileFilterToggle" type="button" aria-expanded="false" aria-controls="catalogFilters"><span>Filtrar por categoria</span><span class="mobile-filter-icon">＋</span></button><div class="filter-row" id="catalogFilters"><a class="filter-chip ${cat==="Todas"?"active":""}" href="catalogo.html">Todos</a>${categories().map(c=>`<a class="filter-chip ${cat===c?"active":""}" href="catalogo.html?categoria=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div></div><div class="product-grid" id="catalogGrid"></div></section></main>`;
+ $("conteudo").innerHTML=`<main><section class="page-hero"><div class="wrap"><span class="eyebrow dark">Catálogo</span><h1>Produtos para sua casa</h1><p>Explore a coleção da Loja de Colchões e encontre a opção certa para cada ambiente.</p></div></section><section class="section wrap"><div class="catalog-toolbar"><div><span class="eyebrow dark">Encontre o que procura</span><h2>Nosso catálogo</h2></div><div class="catalog-search"><span>⌕</span><input id="catalogSearch" type="search" placeholder="Buscar produto..."></div></div><div class="mobile-filter"><button class="mobile-filter-toggle" id="mobileFilterToggle" type="button" aria-expanded="false" aria-controls="catalogFilters"><span>Filtrar por categoria</span><span class="mobile-filter-icon">＋</span></button><div class="filter-row" id="catalogFilters"><a class="filter-chip ${cat==="Todas"?"active":""}" href="catalogo.html">Todos</a>${categories().map(c=>`<a class="filter-chip ${cat===c?"active":""}" href="catalogo.html?categoria=${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div></div><div class="product-grid" id="catalogGrid"></div></section></main>`;
  const draw=()=>{const q=($("catalogSearch")?.value||"").toLowerCase().trim();const list=products().filter(p=>p.disponivel&&(cat==="Todas"||p.categoria===cat)&&(!q||`${p.nome} ${p.descricao||""} ${p.categoria||""}`.toLowerCase().includes(q)));$("catalogGrid").innerHTML=catalogMarkup(list)};
  $("catalogSearch").addEventListener("input",draw);draw();
 }
 function renderOfertas(){
  renderHeaderFooter();
  const list=state.cfg?.bf===false?[]:products().filter(p=>p.destaque_bf&&p.disponivel);
- $("conteudo").innerHTML=`<main><section class="page-hero"><div class="wrap"><span class="eyebrow dark">Seleção especial</span><h1>Ofertas da Sono & Conforto</h1><p>${esc(state.cfg?.banner||"Condições especiais em produtos selecionados.")}</p></div></section><section class="section wrap"><div class="product-grid" id="offersGrid">${catalogMarkup(list)}</div></section></main>`;
+ $("conteudo").innerHTML=`<main><section class="page-hero"><div class="wrap"><span class="eyebrow dark">Seleção especial</span><h1>Ofertas da Loja de Colchões</h1><p>${esc(state.cfg?.banner||"Condições especiais em produtos selecionados.")}</p></div></section><section class="section wrap"><div class="product-grid" id="offersGrid">${catalogMarkup(list)}</div></section></main>`;
 }
 function renderSobre(){
  renderHeaderFooter();
