@@ -1,11 +1,11 @@
-# Sono & Conforto — demonstração
+# Loja de Colchões — Demonstração
 
-Projeto demonstrativo de uma loja de colchões e itens para casa.
+Projeto demonstrativo de uma vitrine de colchões e itens para casa.
 
-- Marca, produtos e informações institucionais fictícios.
-- Catálogo carregado de dados locais no JavaScript.
-- Sem Supabase, banco de dados, autenticação ou painel administrativo.
-- Botões de contato apenas exibem uma mensagem de demonstração.
-- Imagens ilustrativas carregadas de fontes externas.
+- Identificação genérica, sem marca comercial.
+- Produtos e informações institucionais fictícios.
+- Catálogo local em JavaScript.
+- Sem banco de dados, autenticação ou painel administrativo.
+- Botões de contato exibem apenas uma mensagem de demonstração.
 
-Para publicar no Cloudflare Pages, conecte este repositório e defina a pasta de saída como a raiz do projeto (sem comando de build).
+Cloudflare Pages: publique a pasta raiz, sem comando de build.
